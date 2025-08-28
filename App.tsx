@@ -20,12 +20,12 @@ const DEFAULT_PERSONAS = [
 
 // Pre-defined positions for a scattered look on desktop
 const POSITIONS = [
-    { top: '5%', left: '10%', rotate: -8 },
-    { top: '15%', left: '60%', rotate: 5 },
-    { top: '45%', left: '5%', rotate: 3 },
-    { top: '2%', left: '35%', rotate: 10 },
-    { top: '40%', left: '70%', rotate: -12 },
-    { top: '50%', left: '38%', rotate: -3 },
+    { top: '10%', left: '5%', rotate: -8 },   // Back left
+    { top: '5%', left: '35%', rotate: 5 },    // Back middle
+    { top: '12%', left: '65%', rotate: 10 },  // Back right
+    { top: '45%', left: '15%', rotate: 7 },   // Front left
+    { top: '40%', left: '45%', rotate: -12 }, // Front middle
+    { top: '48%', left: '70%', rotate: 3 },   // Front right
 ];
 
 const GHOST_POLAROIDS_CONFIG = [
@@ -321,15 +321,15 @@ function App() {
                 )}
 
                 {(appState === 'generating' || appState === 'results-shown') && (
-                     <div className="w-full h-full flex flex-col items-center justify-center relative">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30 flex gap-4 items-center">
+                     <div className="w-full flex-1 relative flex flex-col">
+                        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex gap-4 items-center">
                             <button onClick={handleReset} className={secondaryButtonClasses}>Start Over</button>
                             <button onClick={handleDownloadAlbum} disabled={isDownloading || isLoading} className={`${primaryButtonClasses} disabled:bg-neutral-500 disabled:cursor-not-allowed`}>
                                 {isDownloading ? 'Downloading...' : 'Download Album'}
                             </button>
                         </div>
 
-                        <div ref={dragAreaRef} className="relative w-full h-full max-w-7xl mx-auto">
+                        <div ref={dragAreaRef} className="relative w-full flex-1 max-w-7xl mx-auto">
                             {isMobile ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-24 px-4">
                                     {personas.map((persona, index) => (
